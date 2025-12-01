@@ -1,0 +1,35 @@
+<div class="product-detail" *ngIf="product">
+  <button (click)="goBack()" class="btn-back">← Back to Products</button>
+
+  <div class="detail-container">
+    <div class="image-section">
+      <img [src]="product.url" [alt]="product.name" />
+    </div>
+
+    <div class="info-section">
+      <h1>{{ product.name }}</h1>
+      <p class="description">{{ product.description }}</p>
+      <p class="price">${{ product.price.toFixed(2) }}</p>
+
+      <div class="actions">
+        <div class="quantity-selector">
+          <label for="quantity">Quantity:</label>
+          <select id="quantity" [(ngModel)]="quantity">
+            <option *ngFor="let num of quantities" [value]="num">
+              {{ num }}
+            </option>
+          </select>
+        </div>
+
+        <button (click)="addToCart()" class="btn btn-primary">Add to Cart</button>
+
+        <a routerLink="/cart" class="btn btn-secondary"> Go to Cart </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!product" class="loading">
+  <p>Product not found</p>
+  <a routerLink="/" class="btn btn-primary">Back to Products</a>
+</div>

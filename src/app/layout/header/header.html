@@ -1,0 +1,15 @@
+<header>
+  <nav>
+    <h1>
+      <a routerLink="/">{{ title }}</a>
+    </h1>
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Products
+      </a>
+      <a routerLink="/cart" routerLinkActive="active" class="cart-link">
+        🛒 Cart ({{ getCartCount() }})
+      </a>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,42 @@
+<div class="confirmation-container" *ngIf="orderData">
+  <div class="confirmation-card">
+    <div class="success-icon">✓</div>
+
+    <h2>Order Confirmed!</h2>
+
+    <p class="thank-you-message">Thank you for your purchase, {{ orderData.fullName }}!</p>
+
+    <div class="order-details">
+      <h3>Order Details</h3>
+
+      <div class="detail-row">
+        <span class="label">Name:</span>
+        <span class="value">{{ orderData.fullName }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Email:</span>
+        <span class="value">{{ orderData.email }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Shipping Address:</span>
+        <span class="value">{{ orderData.address }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Items:</span>
+        <span class="value">{{ orderData.itemCount }}</span>
+      </div>
+
+      <div class="detail-row total">
+        <span class="label">Total:</span>
+        <span class="value">${{ orderData.total.toFixed(2) }}</span>
+      </div>
+    </div>
+
+    <p class="confirmation-note">A confirmation email has been sent to {{ orderData.email }}</p>
+
+    <a routerLink="/" class="btn btn-primary"> Continue Shopping </a>
+  </div>
+</div>

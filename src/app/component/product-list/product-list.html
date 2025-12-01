@@ -1,0 +1,31 @@
+<div class="product-list">
+  <h2>Products</h2>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading">
+    <p>Loading products...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Products Grid -->
+  <div *ngIf="!loading && !error && products.length > 0" class="products-container">
+    <app-product-item *ngFor="let product of products" [product]="product"> </app-product-item>
+  </div>
+
+  <!-- No Products -->
+  <div *ngIf="!loading && !error && products.length === 0" class="no-products">
+    <p>No products available</p>
+  </div>
+
+  <!-- Debug Info (for testing) -->
+  <!-- <div style="margin-top: 20px; padding: 10px; background: #f0f0f0">
+    <p><strong>Debug Info:</strong></p>
+    <p>Loading: {{ loading }}</p>
+    <p>Error: {{ error }}</p>
+    <p>Products count: {{ products.length }}</p>
+  </div> -->
+</div>

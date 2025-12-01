@@ -1,0 +1,107 @@
+<div class="checkout-container">
+  <h2>Checkout</h2>
+
+  <div class="checkout-content">
+    <!-- Order Summary -->
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+
+      <div class="summary-items">
+        <div *ngFor="let item of cartItems" class="summary-item">
+          <img [src]="item.url" [alt]="item.name" />
+          <div class="item-info">
+            <h4>{{ item.name }}</h4>
+            <p>Quantity: {{ item.quantity }}</p>
+            <p class="item-price">${{ (item.price * (item.quantity || 1)).toFixed(2) }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-total">
+        <span>Total:</span>
+        <span class="total-amount">${{ total.toFixed(2) }}</span>
+      </div>
+    </div>
+
+    <!-- Checkout Form -->
+    <div class="checkout-form-container">
+      <h3>Payment Information</h3>
+
+      <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()" class="checkout-form">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input
+            type="text"
+            id="fullName"
+            formControlName="fullName"
+            [class.error]="submitted && f['fullName'].errors"
+            placeholder="John Doe"
+          />
+          <div *ngIf="submitted && f['fullName'].errors" class="error-message">
+            <span *ngIf="f['fullName'].errors['required']">Full name is required</span>
+            <span *ngIf="f['fullName'].errors['minlength']"
+              >Full name must be at least 3 characters</span
+            >
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            [class.error]="submitted && f['email'].errors"
+            placeholder="john@example.com"
+          />
+          <div *ngIf="submitted && f['email'].errors" class="error-message">
+            <span *ngIf="f['email'].errors['required']">Email is required</span>
+            <span *ngIf="f['email'].errors['email']">Please enter a valid email</span>
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+          <label for="address">Address *</label>
+          <input
+            type="text"
+            id="address"
+            formControlName="address"
+            [class.error]="submitted && f['address'].errors"
+            placeholder="123 Main St, City, State ZIP"
+          />
+          <div *ngIf="submitted && f['address'].errors" class="error-message">
+            <span *ngIf="f['address'].errors['required']">Address is required</span>
+            <span *ngIf="f['address'].errors['minlength']"
+              >Address must be at least 6 characters</span
+            >
+          </div>
+        </div>
+
+        <!-- Credit Card -->
+        <div class="form-group">
+          <label for="creditCard">Credit Card Number *</label>
+          <input
+            type="text"
+            id="creditCard"
+            formControlName="creditCard"
+            [class.error]="submitted && f['creditCard'].errors"
+            placeholder="1234567812345678"
+            maxlength="16"
+          />
+          <div *ngIf="submitted && f['creditCard'].errors" class="error-message">
+            <span *ngIf="f['creditCard'].errors['required']">Credit card is required</span>
+            <span *ngIf="f['creditCard'].errors['pattern']">Must be 16 digits</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Complete Purchase</button>
+          <a routerLink="/cart" class="btn btn-secondary"> Back to Cart </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
