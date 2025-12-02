@@ -1,59 +1,118 @@
-# MystoreFrontend
+# MyStore - Angular E-Commerce Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+## Description
 
-## Development server
+MyStore is a modern e-commerce web application built with Angular that provides a complete online shopping experience. Users can browse a catalog of products, view detailed product information, add items to their shopping cart with customizable quantities, and complete their purchase through a comprehensive checkout process.
 
-To start a local development server, run:
+The application demonstrates key Angular concepts including:
+
+- Standalone components architecture
+- Service-based state management
+- Reactive forms with validation
+- Component communication using @Input and @Output decorators
+- Event handling with ngModelChange
+- Routing and navigation
+- HTTP client for data fetching
+
+## Features
+
+- **Product Catalog**: Browse a grid of available products with images, descriptions, and prices
+- **Product Details**: View detailed information about individual products
+- **Shopping Cart**: Add, update, and remove items with real-time price calculations
+- **Checkout Form**: Complete purchase with client-side form validation
+- **Order Confirmation**: Receive confirmation with order summary after checkout
+
+## Project Structure
+
+```
+src/app/
+├── components/
+│   ├── product-list/          # Main product catalog page
+│   ├── product-item/           # Individual product card component
+│   ├── product-item-detail/    # Detailed product view
+│   ├── cart/                   # Shopping cart page
+│   ├── checkout/               # Checkout form
+│   └── confirmation/           # Order confirmation page
+├── models/
+│   └── product.ts              # Product interface/model
+├── services/
+│   ├── product.service.ts      # Product data management
+│   └── cart.service.ts         # Shopping cart state management
+├── app.component.ts            # Root component
+├── app.config.ts               # Application configuration
+└── app.routes.ts               # Route definitions
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18 or higher)
+- npm (v9 or higher)
+- Angular CLI (v17 or higher)
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
+
+```bash
+   npm install
+```
+
+### Development Server
+
+Run the development server:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Navigate to `http://localhost:4200/` in your browser. The application will automatically reload if you change any source files.
 
-## Code scaffolding
+### Build
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Build the project for production:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The build artifacts will be stored in the `dist/` directory.
 
-## Running unit tests
+## Usage
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. **Browse Products**: View all available products on the home page
+2. **View Details**: Click "View Details" to see more information about a product
+3. **Add to Cart**: Select quantity and click "Add to Cart"
+4. **Manage Cart**: View your cart by clicking the cart icon in the navigation
+5. **Checkout**: Proceed to checkout and fill in your information
+6. **Confirmation**: Review your order confirmation after completing the purchase
 
-```bash
-ng test
-```
+## Technologies Used
 
-## Running end-to-end tests
+- **Angular 17+**: Frontend framework with standalone components
+- **TypeScript**: Programming language
+- **RxJS**: Reactive programming library
+- **Angular Router**: Navigation and routing
+- **Angular Forms**: Reactive forms with validation
+- **HttpClient**: HTTP communication
 
-For end-to-end (e2e) testing, run:
+## Key Angular Concepts Demonstrated
 
-```bash
-ng e2e
-```
+- **Standalone Components**: Modern Angular architecture without NgModules
+- **Component Communication**: Using @Input and @Output decorators
+- **Event Binding**: Using ngModelChange for form controls
+- **Services**: Singleton services for state management
+- **Observables**: Asynchronous data handling with RxJS
+- **Routing**: Navigation between different views
+- **Form Validation**: Client-side validation for user inputs
+- **Change Detection**: Manual change detection when needed
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Author
 
-## Additional Resources
+Built as part of the Udacity Angular Fundamentals Nanodegree Program.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## License
+
+This project is licensed for educational purposes.

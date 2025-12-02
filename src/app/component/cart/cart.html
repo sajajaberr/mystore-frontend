@@ -18,10 +18,7 @@
 
         <div class="item-quantity">
           <label>Quantity:</label>
-          <select
-            [value]="item.quantity"
-            (change)="updateQuantity(item.id, +$any($event.target).value)"
-          >
+          <select [ngModel]="item.quantity" (ngModelChange)="onQuantityChange(item.id, $event)">
             <option *ngFor="let num of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]" [value]="num">
               {{ num }}
             </option>

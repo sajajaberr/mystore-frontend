@@ -1,4 +1,10 @@
-<div class="product-detail" *ngIf="product">
+<!-- Loading State -->
+<div *ngIf="loading" class="loading">
+  <p>Loading product details...</p>
+</div>
+
+<!-- Product Details -->
+<div class="product-detail" *ngIf="!loading && product">
   <button (click)="goBack()" class="btn-back">← Back to Products</button>
 
   <div class="detail-container">
@@ -14,7 +20,7 @@
       <div class="actions">
         <div class="quantity-selector">
           <label for="quantity">Quantity:</label>
-          <select id="quantity" [(ngModel)]="quantity">
+          <select id="quantity" [ngModel]="quantity" (ngModelChange)="onQuantityChange($event)">
             <option *ngFor="let num of quantities" [value]="num">
               {{ num }}
             </option>
@@ -29,7 +35,8 @@
   </div>
 </div>
 
-<div *ngIf="!product" class="loading">
+<!-- Product Not Found -->
+<div *ngIf="!loading && !product" class="loading">
   <p>Product not found</p>
   <a routerLink="/" class="btn btn-primary">Back to Products</a>
 </div>

@@ -46,6 +46,11 @@ export class ProductItemDetail implements OnInit {
     });
   }
 
+  onQuantityChange(newQuantity: number): void {
+    this.quantity = newQuantity;
+    console.log(`Quantity changed to ${newQuantity}`);
+  }
+
   addToCart(): void {
     if (this.product) {
       const productWithQuantity = { ...this.product, quantity: this.quantity };

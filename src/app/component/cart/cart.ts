@@ -31,6 +31,12 @@ export class Cart implements OnInit {
     this.loadCart();
   }
 
+  onQuantityChange(productId: number, newQuantity: number): void {
+    console.log(`Cart quantity changed for product ${productId}: ${newQuantity}`);
+    this.cartService.updateQuantity(productId, newQuantity);
+    this.loadCart();
+  }
+
   removeItem(productId: number): void {
     if (confirm('Remove this item from cart?')) {
       this.cartService.removeFromCart(productId);

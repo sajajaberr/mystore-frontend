@@ -8,7 +8,12 @@
     <div class="product-actions">
       <div class="quantity-selector">
         <label for="quantity-{{ product.id }}">Quantity:</label>
-        <select id="quantity-{{ product.id }}" [(ngModel)]="quantity" class="quantity-select">
+        <select
+          id="quantity-{{ product.id }}"
+          [ngModel]="quantity"
+          (ngModelChange)="onQuantityChange($event)"
+          class="quantity-select"
+        >
           <option *ngFor="let num of quantities" [value]="num">
             {{ num }}
           </option>

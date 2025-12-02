@@ -52,4 +52,9 @@ export class ProductList implements OnInit {
       },
     });
   }
+  onProductAdded(event: { product: Product; quantity: number }): void {
+    console.log(
+      `Product added from child component: ${event.product.name}, Quantity: ${event.quantity}`
+    );
+  }
 }
